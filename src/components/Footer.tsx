@@ -40,6 +40,7 @@ export default function Footer({
         placeholder: dict.footer.callbackPlaceholder,
         done: dict.footer.callbackDone,
         error: dict.footer.callbackError,
+        invalid: dict.calc.errPhone,
       }}
       links={links}
       address={dict.footer.address}

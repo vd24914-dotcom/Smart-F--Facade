@@ -87,7 +87,7 @@ export const defaultTexts: DictionaryDefaults = {
       required: "Заполните имя и телефон",
       errName: "Укажите имя — минимум две буквы",
       errPhone: "Проверьте номер: нужен настоящий телефон, например +998 90 123-45-67",
-      errArea: "Площадь — число, например 1200",
+      errArea: "Площадь — число от 1 до 100 000, например 1200",
       phoneHint: "+998 90 123-45-67",
     },
     services: {
@@ -230,7 +230,7 @@ export const defaultTexts: DictionaryDefaults = {
       required: "Ism va telefonni to‘ldiring",
       errName: "Ismni kiriting — kamida ikkita harf",
       errPhone: "Raqamni tekshiring: haqiqiy telefon kerak, masalan +998 90 123-45-67",
-      errArea: "Maydon — son, masalan 1200",
+      errArea: "Maydon — 1 dan 100 000 gacha son, masalan 1200",
       phoneHint: "+998 90 123-45-67",
     },
     services: {
@@ -373,7 +373,7 @@ export const defaultTexts: DictionaryDefaults = {
       required: "Please fill in your name and phone",
       errName: "Enter your name — at least two letters",
       errPhone: "Check the number: a real phone is required, e.g. +998 90 123-45-67",
-      errArea: "Area must be a number, e.g. 1200",
+      errArea: "Area must be a number from 1 to 100,000, e.g. 1200",
       phoneHint: "+998 90 123-45-67",
     },
     services: {

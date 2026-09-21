@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { Paperclip, Send, X } from "lucide-react";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { cn } from "@/lib/utils";
-import { isValidArea, isValidName, isValidPhone, normalizePhone } from "@/lib/validate";
+import { formatPhone, isValidArea, isValidName, isValidPhone, normalizePhone } from "@/lib/validate";
 
 /** 15 МБ — столько же принимает сервер. */
 const MAX_FILE = 15 * 1024 * 1024;
@@ -260,7 +260,7 @@ export default function CalcForm({
           inputMode="tel"
           placeholder={t.phoneHint}
           value={values.phone}
-          onChange={(v) => set("phone", v.replace(/[^\d+()\-\s]/g, ""))}
+          onChange={(v) => set("phone", formatPhone(v))}
           onBlur={() => touch("phone")}
           error={shown("phone")}
         />

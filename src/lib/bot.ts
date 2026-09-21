@@ -1,5 +1,6 @@
 import type { Locale } from "@/i18n/config";
 import { type Button } from "@/lib/telegram";
+import { isValidPhone } from "@/lib/validate";
 
 /** Язык клиента берём из настроек его телеграма, по умолчанию русский. */
 export function botLocale(code: string | undefined): Locale {
@@ -256,7 +257,8 @@ export function parseContactMessage(text: string) {
   const matches = text.match(/\+?\d[\d\s()\-–—]{7,}\d/g) ?? [];
   const best = matches
     .map((raw) => ({ raw, digits: raw.replace(/\D/g, "") }))
-    .filter((item) => item.digits.length >= 9 && item.digits.length <= 15)
+    // та же проверка, что на сайте: «12345678901» из переписки — не телефон
+    .filter((item) => isValidPhone(item.digits))
     .sort((a, b) => b.digits.length - a.digits.length)[0];
 
   if (!best) return null;

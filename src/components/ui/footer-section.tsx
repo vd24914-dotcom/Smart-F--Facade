@@ -5,6 +5,7 @@ import SafeImage from "@/components/ui/safe-image";
 import Link from "next/link";
 import { Send, Mail, Phone, MapPin } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { formatPhone, isValidPhone } from "@/lib/validate";
 import type { SocialLink } from "@/data/socials";
 import SocialMark from "@/components/ui/social-mark";
 
@@ -16,7 +17,14 @@ type Props = {
   about: string;
   /** заголовки колонок */
   titles: { company: string; contacts: string; social: string; subscribe: string };
-  subscribe: { text: string; placeholder: string; done: string; error: string };
+  subscribe: {
+    text: string;
+    placeholder: string;
+    done: string;
+    error: string;
+    /** подсказка, когда номер явно не похож на телефон */
+    invalid: string;
+  };
   links: FooterLink[];
   address: string;
   phones: string[];
@@ -42,13 +50,21 @@ export default function FooterSection({
   className,
 }: Props) {
   const [phone, setPhone] = useState("");
-  const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [state, setState] = useState<"idle" | "sending" | "sent" | "error" | "invalid">("idle");
 
   const socialLinks = socials.filter((item) => item.url?.trim());
 
   async function send(event: React.FormEvent) {
     event.preventDefault();
     if (!phone.trim()) return;
+
+    // та же проверка, что в большой форме: пустая отправка «в никуда»
+    // раздражает сильнее, чем честная подсказка под полем
+    if (!isValidPhone(phone)) {
+      setState("invalid");
+      return;
+    }
+
     setState("sending");
 
     try {
@@ -104,11 +120,15 @@ export default function FooterSection({
                 type="tel"
                 value={phone}
                 onChange={(e) => {
-                  setPhone(e.target.value);
+                  setPhone(formatPhone(e.target.value));
                   if (state !== "idle") setState("idle");
                 }}
                 placeholder={subscribe.placeholder}
-                className="h-11 w-full rounded-full border border-slate-200 bg-white pl-4 pr-12 text-[14px] outline-none transition-colors placeholder:text-slate-400 focus:border-navy"
+                aria-invalid={state === "invalid" ? true : undefined}
+                className={cn(
+                  "h-11 w-full rounded-full border bg-white pl-4 pr-12 text-[14px] outline-none transition-colors placeholder:text-slate-400 focus:border-navy",
+                  state === "invalid" ? "border-red-400" : "border-slate-200"
+                )}
               />
               <button
                 type="submit"
@@ -122,6 +142,9 @@ export default function FooterSection({
 
             {state === "sent" && (
               <p className="mt-2 text-[13px] font-semibold text-navy">{subscribe.done}</p>
+            )}
+            {state === "invalid" && (
+              <p className="mt-2 text-[13px] text-red-600">{subscribe.invalid}</p>
             )}
             {state === "error" && <p className="mt-2 text-[13px] text-red-600">{subscribe.error}</p>}
           </div>

@@ -87,7 +87,10 @@ export async function POST(request: Request) {
     );
   }
   if (!isValidArea(area)) {
-    return NextResponse.json({ error: "Площадь — число, например 1200" }, { status: 400 });
+    return NextResponse.json(
+      { error: "Площадь — число от 1 до 100 000, например 1200" },
+      { status: 400 }
+    );
   }
 
   // Лимит считаем только по заявкам, прошедшим проверку: опечатка в телефоне
