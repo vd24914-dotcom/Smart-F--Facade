@@ -50,7 +50,7 @@ export default function AboutEditor({ texts, site }: { texts: TextsContent; site
         >
           <T path="pages.about.advantagesTitle" label="Заголовок блока" />
           <T path="pages.about.advantagesLead" label="Текст под заголовком" kind="area" rows={2} />
-          <AdvantageRows hint="Иконка, заголовок и текст одного преимущества — в одной карточке." />
+          <AdvantageRows hint="Иконка, заголовок и текст одного преимущества — в одной карточке. К карточке можно приложить сертификат: превью JPG или PNG и сам файл PDF. На сайте под текстом появится плитка — по клику сертификат открывается крупно и скачивается." />
         </Block>
       </PageShell>
     </ContentProvider>

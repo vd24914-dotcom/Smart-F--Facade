@@ -178,6 +178,12 @@ export const defaultTexts: DictionaryDefaults = {
         { value: "200 000", label: "м² фасадов в Кыргызстане" },
       ],
     },
+    pages: {
+      about: {
+        certificateLabel: "Смотреть сертификат",
+        certificateDownload: "Скачать",
+      },
+    },
   },
 
   uz: {
@@ -321,6 +327,12 @@ export const defaultTexts: DictionaryDefaults = {
         { value: "200 000", label: "m² fasad Qirg‘izistonda" },
       ],
     },
+    pages: {
+      about: {
+        certificateLabel: "Sertifikatni ko‘rish",
+        certificateDownload: "Yuklab olish",
+      },
+    },
   },
 
   en: {
@@ -463,6 +475,12 @@ export const defaultTexts: DictionaryDefaults = {
         { value: "10", label: "years on the construction market" },
         { value: "200,000", label: "m² of facades in Kyrgyzstan" },
       ],
+    },
+    pages: {
+      about: {
+        certificateLabel: "View certificate",
+        certificateDownload: "Download",
+      },
     },
   },
 };

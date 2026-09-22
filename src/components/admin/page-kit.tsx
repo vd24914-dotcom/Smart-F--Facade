@@ -500,13 +500,18 @@ export function IconTextRows({
 export function AdvantageRows({ hint }: { hint?: string }) {
   const path = "pages.about.advantages";
   const group = "advantages" as const;
-  const { site, setIcons, dict, setTx, setTxEveryLocale } = useContent();
+  const { site, setIcons, setFiles, dict, setTx, setTxEveryLocale } = useContent();
 
   const icons = site.icons[group];
+  // сертификат официального представителя: превью и сам файл, индексы те же
+  const scans = site.icons.advantageScan;
+  const docs = site.files.advantages;
   const items = dict.pages.about.advantages ?? [];
-  const count = Math.max(icons.length, items.length);
+  const count = Math.max(icons.length, items.length, scans.length, docs.length);
 
   const padIcons = () => Array.from({ length: count }, (_, i) => icons[i] ?? "");
+  const padScans = () => Array.from({ length: count }, (_, i) => scans[i] ?? "");
+  const padDocs = () => Array.from({ length: count }, (_, i) => docs[i] ?? "");
   const padItems = () =>
     Array.from({ length: count }, (_, i) => items[i] ?? { title: "", text: "" });
 
@@ -522,6 +527,18 @@ export function AdvantageRows({ hint }: { hint?: string }) {
       padIcons().map((item, i) => (i === index ? value : item))
     );
 
+  const setScan = (index: number, value: string) =>
+    setIcons(
+      "advantageScan",
+      padScans().map((item, i) => (i === index ? value : item))
+    );
+
+  const setDoc = (index: number, value: string) =>
+    setFiles(
+      "advantages",
+      padDocs().map((item, i) => (i === index ? value : item))
+    );
+
   // элементы преимуществ — объекты, поэтому синхронизируем длину через приведение типов
   const mutateEvery = (mutate: (list: unknown[]) => unknown[]) =>
     setTxEveryLocale(path, (list) => mutate(list as unknown[]) as string[]);
@@ -533,6 +550,14 @@ export function AdvantageRows({ hint }: { hint?: string }) {
     const nextIcons = padIcons();
     [nextIcons[index], nextIcons[j]] = [nextIcons[j], nextIcons[index]];
     setIcons(group, nextIcons);
+
+    const nextScans = padScans();
+    [nextScans[index], nextScans[j]] = [nextScans[j], nextScans[index]];
+    setIcons("advantageScan", nextScans);
+
+    const nextDocs = padDocs();
+    [nextDocs[index], nextDocs[j]] = [nextDocs[j], nextDocs[index]];
+    setFiles("advantages", nextDocs);
 
     mutateEvery((list) => {
       const next = Array.from({ length: count }, (_, i) => list[i] ?? { title: "", text: "" });
@@ -546,6 +571,14 @@ export function AdvantageRows({ hint }: { hint?: string }) {
       group,
       padIcons().filter((_, i) => i !== index)
     );
+    setIcons(
+      "advantageScan",
+      padScans().filter((_, i) => i !== index)
+    );
+    setFiles(
+      "advantages",
+      padDocs().filter((_, i) => i !== index)
+    );
     mutateEvery((list) =>
       Array.from({ length: count }, (_, i) => list[i] ?? { title: "", text: "" }).filter(
         (_, i) => i !== index
@@ -555,6 +588,8 @@ export function AdvantageRows({ hint }: { hint?: string }) {
 
   const add = () => {
     setIcons(group, [...padIcons(), ""]);
+    setIcons("advantageScan", [...padScans(), ""]);
+    setFiles("advantages", [...padDocs(), ""]);
     mutateEvery((list) => [
       ...Array.from({ length: count }, (_, i) => list[i] ?? { title: "", text: "" }),
       { title: "", text: "" },
@@ -600,6 +635,26 @@ export function AdvantageRows({ hint }: { hint?: string }) {
               value={item.text}
               onChange={(value) => setField(index, "text", value)}
             />
+
+            <div className="rounded-lg border border-slate-200 bg-white p-3">
+              <p className="mb-2 text-[12px] font-bold uppercase tracking-[0.6px] text-slate-500">
+                Сертификат (необязательно)
+              </p>
+              <div className="space-y-3">
+                <ImageField
+                  label="Превью сертификата"
+                  hint="JPG или PNG — скан или фотография листа. Показывается маленькой плиткой на карточке и крупно в окне."
+                  value={scans[index] ?? ""}
+                  onChange={(value) => setScan(index, value)}
+                />
+                <FileField
+                  label="Файл сертификата"
+                  hint="PDF до 20 МБ. В окне появится кнопка «Скачать». Без превью PDF откроется в окне сам."
+                  value={docs[index] ?? ""}
+                  onChange={(value) => setDoc(index, value)}
+                />
+              </div>
+            </div>
           </div>
         </div>
       ))}

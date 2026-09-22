@@ -13,6 +13,7 @@ import CallToAction from "@/components/CallToAction";
 import { isLocale } from "@/i18n/config";
 import { getDict, getSite, getProjects, getPartners } from "@/content/store";
 import { pageMetadata } from "@/lib/seo";
+import { advantageCards } from "@/lib/advantages";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -77,10 +78,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           tone="white"
           title={dict.pages.about.advantagesTitle}
           description={dict.pages.about.advantagesLead}
-          items={dict.pages.about.advantages.map((item, index) => ({
-            ...item,
-            icon: site.icons.advantages[index],
-          }))}
+          items={advantageCards(dict.pages.about.advantages, site)}
+          certificateLabel={dict.pages.about.certificateLabel}
+          certificateDownload={dict.pages.about.certificateDownload}
         />
 
         {/*

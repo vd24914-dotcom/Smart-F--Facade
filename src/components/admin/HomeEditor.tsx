@@ -2,6 +2,7 @@
 
 import type { SiteContent, TextsContent } from "@/content/store";
 import {
+  AdvantageRows,
   Block,
   ContentProvider,
   IconTextRows,
@@ -174,11 +175,12 @@ export default function HomeEditor({ texts, site }: { texts: TextsContent; site:
         </Block>
 
         <Block
-          title="6. Заголовок блока «Наши преимущества»"
-          hint="Сами преимущества с иконками — в разделе «О нас», они показываются и там, и здесь."
+          title="6. Блок «Наши преимущества»"
+          hint="Те же карточки показываются на странице «О нас» — правятся и здесь, и там."
         >
           <T path="pages.about.advantagesTitle" label="Заголовок" />
           <T path="pages.about.advantagesLead" label="Текст под заголовком" kind="area" rows={2} />
+          <AdvantageRows hint="Иконка, заголовок и текст одного преимущества — в одной карточке. К карточке можно приложить сертификат: превью JPG или PNG и сам файл PDF. На сайте под текстом появится плитка — по клику сертификат открывается крупно и скачивается." />
         </Block>
 
         <Block title="7. Блок «Документы и сертификаты»">

@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Download, FileText, X } from "lucide-react";
@@ -303,5 +304,81 @@ export default function CertificateGallery({
         <Viewer items={ready} pages={pages} index={opened} downloadLabel={downloadLabel} onIndex={setOpened} onClose={close} />
       )}
     </div>
+  );
+}
+
+/**
+ * Сертификат на карточке преимущества.
+ *
+ * На карточке — маленькое превью и подпись; по клику открывается то же окно,
+ * что и у плиток под блоком документов: скан крупно, листание, кнопка
+ * скачивания. Без превью и без файла кнопка не показывается вовсе.
+ */
+export function CertificateBadge({
+  item,
+  label,
+  downloadLabel,
+}: {
+  item: Certificate;
+  label: string;
+  downloadLabel: string;
+}) {
+  const pages = pagesOf([item]);
+  const [opened, setOpened] = useState<number | null>(null);
+  const [mounted, setMounted] = useState(false);
+  const close = useCallback(() => setOpened(null), []);
+
+  useEffect(() => setMounted(true), []);
+
+  if (pages.length === 0) return null;
+
+  const cover = coverOf(item);
+
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => setOpened(0)}
+        className="relative mt-5 flex w-full items-center gap-3 rounded-xl border border-navy/15 bg-mist/60 p-2 text-left transition hover:border-navy/40 hover:bg-white"
+      >
+        <span className="relative h-14 w-11 shrink-0 overflow-hidden rounded-lg bg-white">
+          {cover ? (
+            <Scan src={cover} alt={item.title} sizes="44px" contain />
+          ) : (
+            <span className="flex size-full items-center justify-center text-navy/40">
+              <FileText className="size-5" strokeWidth={1.4} />
+            </span>
+          )}
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block text-[13px] font-bold leading-[18px] text-navy">{label}</span>
+          {item.text?.trim() && (
+            <span className="mt-0.5 block truncate text-[12px] leading-[17px] text-graphite">
+              {item.text}
+            </span>
+          )}
+        </span>
+      </button>
+
+      {opened !== null &&
+        pages[opened] &&
+        mounted &&
+        /*
+         * Через портал в body. Карточка преимущества анимируется через transform,
+         * а любой transform у предка делает его точкой отсчёта для position: fixed —
+         * без портала окно открывалось внутри карточки, а не поверх страницы.
+         */
+        createPortal(
+          <Viewer
+            items={[item]}
+            pages={pages}
+            index={opened}
+            downloadLabel={downloadLabel}
+            onIndex={setOpened}
+            onClose={close}
+          />,
+          document.body
+        )}
+    </>
   );
 }

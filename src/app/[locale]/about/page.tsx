@@ -7,6 +7,7 @@ import CallToAction from "@/components/CallToAction";
 import { isLocale, locales } from "@/i18n/config";
 import { getDict, getSite, getPartners } from "@/content/store";
 import { pageMetadata } from "@/lib/seo";
+import { advantageCards } from "@/lib/advantages";
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -41,7 +42,9 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       <FeatureGrid
         title={page.advantagesTitle}
         description={page.advantagesLead}
-        items={page.advantages.map((item, index) => ({ ...item, icon: site.icons.advantages[index] }))}
+        items={advantageCards(page.advantages, site)}
+        certificateLabel={page.certificateLabel}
+        certificateDownload={page.certificateDownload}
         highlight={dict.group?.stats?.[1] ?? dict.group?.stats?.[0]}
       />
 

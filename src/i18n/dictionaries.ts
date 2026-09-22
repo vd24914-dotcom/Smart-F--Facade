@@ -136,6 +136,10 @@ export type Dictionary = {
       advantagesTitle: string;
       advantagesLead: string;
       advantages: { title: string; text: string }[];
+      /** подпись кнопки под карточкой преимущества, открывающей сертификат */
+      certificateLabel: string;
+      /** подпись кнопки скачивания в окне просмотра сертификата */
+      certificateDownload: string;
     };
     services: { heading: string; intro: string };
     projects: {

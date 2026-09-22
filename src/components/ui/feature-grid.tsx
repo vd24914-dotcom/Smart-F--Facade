@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { FileText } from "lucide-react";
+import { CertificateBadge, type Certificate } from "@/components/ui/certificate-gallery";
 import Reveal, { RevealGroup } from "@/components/ui/reveal";
 import { cn } from "@/lib/utils";
 
@@ -10,6 +11,11 @@ export type Feature = {
   icon?: string;
   /** прикреплённый документ: под карточкой появится ссылка */
   file?: string;
+  /**
+   * Сертификат к карточке: превью и сам файл. Показывается маленькой плиткой
+   * под текстом, по клику открывается крупно с кнопкой скачивания.
+   */
+  certificate?: Certificate;
 };
 
 type Props = {
@@ -19,6 +25,9 @@ type Props = {
   items: Feature[];
   /** подпись ссылки на прикреплённый документ */
   fileLabel?: string;
+  /** подписи для сертификата на карточке */
+  certificateLabel?: string;
+  certificateDownload?: string;
   /** крупная цифра в первой карточке, например «10+ лет на рынке» */
   highlight?: { value: string; label: string };
   /** фон блока: серый (по умолчанию) или белый — чтобы соседние блоки не сливались */
@@ -78,6 +87,8 @@ export default function FeatureGrid({
   description,
   items,
   fileLabel,
+  certificateLabel,
+  certificateDownload,
   highlight,
   tone = "mist",
   allowPhoto = false,
@@ -203,6 +214,14 @@ export default function FeatureGrid({
                   <FileText className="size-4" strokeWidth={1.8} />
                   {fileLabel || "Смотреть документ"}
                 </a>
+              )}
+
+              {item.certificate && (
+                <CertificateBadge
+                  item={item.certificate}
+                  label={certificateLabel || "Смотреть сертификат"}
+                  downloadLabel={certificateDownload || "Скачать"}
+                />
               )}
 
               <div

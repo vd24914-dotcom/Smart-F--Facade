@@ -46,13 +46,19 @@ export type SiteContent = {
     docsScan2: string[];
     certificates: string[];
     certificates2: string[];
+    /**
+     * Превью сертификата официального представителя к карточке преимущества.
+     * Индекс совпадает с pages.about.advantages[i]; сам документ — files.advantages[i].
+     */
+    advantageScan: string[];
   };
   /**
    * Прикреплённые файлы.
    * docs[i] — документ к карточке блока «Документы и сертификаты»;
-   * library[i] — файл из списка под карточками.
+   * library[i] — файл из списка под карточками;
+   * advantages[i] — сертификат к карточке преимущества.
    */
-  files: { docs: string[]; library: string[] };
+  files: { docs: string[]; library: string[]; advantages: string[] };
   /**
    * Первый экран: фотографии сменяют друг друга по кругу.
    * Пустой список — берём одиночное images.hero, как было раньше.
@@ -324,11 +330,13 @@ export async function getSite(): Promise<SiteContent> {
       docsScan2: iconList(site?.icons?.docsScan2),
       certificates: iconList(site?.icons?.certificates),
       certificates2: iconList(site?.icons?.certificates2),
+      advantageScan: iconList(site?.icons?.advantageScan),
     },
     // раздела может не быть в сохранённом файле — тогда просто пустой список
     files: {
       docs: Array.isArray(site?.files?.docs) ? site.files.docs : [],
       library: Array.isArray(site?.files?.library) ? site.files.library : [],
+      advantages: Array.isArray(site?.files?.advantages) ? site.files.advantages : [],
     },
   };
 }
