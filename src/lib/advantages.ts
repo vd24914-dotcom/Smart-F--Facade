@@ -19,7 +19,7 @@ export function advantageCards(
     certificate: {
       title: item.title,
       text: "",
-      images: [site.icons.advantageScan[index] ?? ""],
+      images: site.advantageScans[index] ?? [],
       file: site.files.advantages[index] ?? "",
     } satisfies Certificate,
   }));

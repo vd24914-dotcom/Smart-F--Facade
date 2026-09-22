@@ -358,6 +358,13 @@ export function CertificateBadge({
             </span>
           )}
         </span>
+
+        {/* сколько листов — чтобы было видно, что документ не одностраничный */}
+        {pages.length > 1 && (
+          <span className="shrink-0 rounded-full bg-navy/10 px-2 py-0.5 text-[11px] font-bold text-navy">
+            {pages.length}
+          </span>
+        )}
       </button>
 
       {opened !== null &&

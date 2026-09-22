@@ -500,17 +500,17 @@ export function IconTextRows({
 export function AdvantageRows({ hint }: { hint?: string }) {
   const path = "pages.about.advantages";
   const group = "advantages" as const;
-  const { site, setIcons, setFiles, dict, setTx, setTxEveryLocale } = useContent();
+  const { site, setIcons, setFiles, setSite, dict, setTx, setTxEveryLocale } = useContent();
 
   const icons = site.icons[group];
-  // сертификат официального представителя: превью и сам файл, индексы те же
-  const scans = site.icons.advantageScan;
+  // сертификат официального представителя: страницы превью и сам файл, индексы те же
+  const scans = site.advantageScans;
   const docs = site.files.advantages;
   const items = dict.pages.about.advantages ?? [];
   const count = Math.max(icons.length, items.length, scans.length, docs.length);
 
   const padIcons = () => Array.from({ length: count }, (_, i) => icons[i] ?? "");
-  const padScans = () => Array.from({ length: count }, (_, i) => scans[i] ?? "");
+  const padScans = () => Array.from({ length: count }, (_, i) => scans[i] ?? []);
   const padDocs = () => Array.from({ length: count }, (_, i) => docs[i] ?? "");
   const padItems = () =>
     Array.from({ length: count }, (_, i) => items[i] ?? { title: "", text: "" });
@@ -527,11 +527,12 @@ export function AdvantageRows({ hint }: { hint?: string }) {
       padIcons().map((item, i) => (i === index ? value : item))
     );
 
-  const setScan = (index: number, value: string) =>
-    setIcons(
-      "advantageScan",
-      padScans().map((item, i) => (i === index ? value : item))
-    );
+  /** Страницы сертификата одной карточки: список внутри списка, поэтому пишем в site напрямую. */
+  const setPages = (index: number, mutate: (pages: string[]) => string[]) =>
+    setSite((prev) => {
+      const rows = Array.from({ length: count }, (_, i) => prev.advantageScans[i] ?? []);
+      return { ...prev, advantageScans: rows.map((pages, i) => (i === index ? mutate(pages) : pages)) };
+    });
 
   const setDoc = (index: number, value: string) =>
     setFiles(
@@ -553,7 +554,7 @@ export function AdvantageRows({ hint }: { hint?: string }) {
 
     const nextScans = padScans();
     [nextScans[index], nextScans[j]] = [nextScans[j], nextScans[index]];
-    setIcons("advantageScan", nextScans);
+    setSite((prev) => ({ ...prev, advantageScans: nextScans }));
 
     const nextDocs = padDocs();
     [nextDocs[index], nextDocs[j]] = [nextDocs[j], nextDocs[index]];
@@ -571,10 +572,7 @@ export function AdvantageRows({ hint }: { hint?: string }) {
       group,
       padIcons().filter((_, i) => i !== index)
     );
-    setIcons(
-      "advantageScan",
-      padScans().filter((_, i) => i !== index)
-    );
+    setSite((prev) => ({ ...prev, advantageScans: padScans().filter((_, i) => i !== index) }));
     setFiles(
       "advantages",
       padDocs().filter((_, i) => i !== index)
@@ -588,7 +586,7 @@ export function AdvantageRows({ hint }: { hint?: string }) {
 
   const add = () => {
     setIcons(group, [...padIcons(), ""]);
-    setIcons("advantageScan", [...padScans(), ""]);
+    setSite((prev) => ({ ...prev, advantageScans: [...padScans(), []] }));
     setFiles("advantages", [...padDocs(), ""]);
     mutateEvery((list) => [
       ...Array.from({ length: count }, (_, i) => list[i] ?? { title: "", text: "" }),
@@ -637,19 +635,75 @@ export function AdvantageRows({ hint }: { hint?: string }) {
             />
 
             <div className="rounded-lg border border-slate-200 bg-white p-3">
-              <p className="mb-2 text-[12px] font-bold uppercase tracking-[0.6px] text-slate-500">
+              <p className="mb-1 text-[12px] font-bold uppercase tracking-[0.6px] text-slate-500">
                 Сертификат (необязательно)
               </p>
+              <p className="mb-3 text-[12px] leading-[17px] text-slate-500">
+                Страницы листаются в окне как листы одного документа. Порядок здесь — порядок
+                на сайте; на плитке показывается первая страница.
+              </p>
+
               <div className="space-y-3">
-                <ImageField
-                  label="Превью сертификата"
-                  hint="JPG или PNG — скан или фотография листа. Показывается маленькой плиткой на карточке и крупно в окне."
-                  value={scans[index] ?? ""}
-                  onChange={(value) => setScan(index, value)}
-                />
+                {(scans[index] ?? []).map((page, pageIndex, pages) => (
+                  <div key={pageIndex} className="rounded-lg border border-slate-200 bg-slate-50/60 p-2.5">
+                    <div className="mb-2 flex items-center gap-2">
+                      <span className="text-[12px] font-bold text-slate-600">
+                        Страница {pageIndex + 1}
+                      </span>
+                      <div className="ml-auto flex items-center gap-2">
+                        <IconButton
+                          title="Выше"
+                          onClick={() =>
+                            setPages(index, (list) => {
+                              if (pageIndex === 0) return list;
+                              const next = list.slice();
+                              [next[pageIndex - 1], next[pageIndex]] = [next[pageIndex], next[pageIndex - 1]];
+                              return next;
+                            })
+                          }
+                        >
+                          ↑
+                        </IconButton>
+                        <IconButton
+                          title="Ниже"
+                          onClick={() =>
+                            setPages(index, (list) => {
+                              if (pageIndex >= list.length - 1) return list;
+                              const next = list.slice();
+                              [next[pageIndex], next[pageIndex + 1]] = [next[pageIndex + 1], next[pageIndex]];
+                              return next;
+                            })
+                          }
+                        >
+                          ↓
+                        </IconButton>
+                        <IconButton
+                          title="Удалить страницу"
+                          danger
+                          onClick={() => setPages(index, (list) => list.filter((_, i) => i !== pageIndex))}
+                        >
+                          ✕
+                        </IconButton>
+                      </div>
+                    </div>
+                    <ImageField
+                      label={pages.length > 1 ? `Скан страницы ${pageIndex + 1}` : "Скан сертификата"}
+                      hint="JPG или PNG, вертикальный кадр — как лист А4"
+                      value={page}
+                      onChange={(value) =>
+                        setPages(index, (list) => list.map((item, i) => (i === pageIndex ? value : item)))
+                      }
+                    />
+                  </div>
+                ))}
+
+                <Button variant="ghost" onClick={() => setPages(index, (list) => [...list, ""])}>
+                  + Добавить страницу
+                </Button>
+
                 <FileField
-                  label="Файл сертификата"
-                  hint="PDF до 20 МБ. В окне появится кнопка «Скачать». Без превью PDF откроется в окне сам."
+                  label="Файл сертификата целиком"
+                  hint="PDF до 20 МБ. В окне появится кнопка «Скачать». Если страниц много — загрузите один-два скана выше, а сюда весь документ."
                   value={docs[index] ?? ""}
                   onChange={(value) => setDoc(index, value)}
                 />

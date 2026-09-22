@@ -47,11 +47,18 @@ export type SiteContent = {
     certificates: string[];
     certificates2: string[];
     /**
-     * Превью сертификата официального представителя к карточке преимущества.
-     * Индекс совпадает с pages.about.advantages[i]; сам документ — files.advantages[i].
+     * Первая страница сертификата к карточке преимущества — до того, как
+     * страниц стало несколько. Читается ради старых сохранений, не пишется:
+     * актуальный список лежит в advantageScans.
      */
     advantageScan: string[];
   };
+  /**
+   * Сканы сертификата к карточке преимущества, по странице на элемент.
+   * advantageScans[i] — страницы для pages.about.advantages[i];
+   * сам документ целиком — files.advantages[i].
+   */
+  advantageScans: string[][];
   /**
    * Прикреплённые файлы.
    * docs[i] — документ к карточке блока «Документы и сертификаты»;
@@ -306,6 +313,13 @@ export async function getSite(): Promise<SiteContent> {
   // фото объектов раньше лежали в group.photos — подхватываем старый список
   const groupPhotos = iconList(site?.icons?.groupPhotos ?? site?.group?.photos).slice(0, 16);
 
+  // сначала у сертификата была одна страница и лежала в icons.advantageScan;
+  // если нового списка ещё нет, собираем его из старого поля
+  const legacyScans = iconList(site?.icons?.advantageScan);
+  const advantageScans = Array.isArray(site?.advantageScans)
+    ? site.advantageScans.map((pages) => iconList(pages).filter((page) => page.trim()).slice(0, 12))
+    : legacyScans.map((page) => (page.trim() ? [page] : []));
+
   return {
     ...site,
     socials: normalizeSocials(site),
@@ -333,6 +347,7 @@ export async function getSite(): Promise<SiteContent> {
       advantageScan: iconList(site?.icons?.advantageScan),
     },
     // раздела может не быть в сохранённом файле — тогда просто пустой список
+    advantageScans,
     files: {
       docs: Array.isArray(site?.files?.docs) ? site.files.docs : [],
       library: Array.isArray(site?.files?.library) ? site.files.library : [],
