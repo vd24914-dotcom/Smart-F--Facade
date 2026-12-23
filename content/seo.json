@@ -1,5 +1,5 @@
 {
-  "siteUrl": "тест",
+  "siteUrl": "https://smartfacade.uz",
   "brand": "Smart Facade",
   "shareImage": "",
   "favicon": "",
@@ -7,104 +7,104 @@
   "pages": {
     "home": {
       "ru": {
-        "title": "Фасадные материалы и монтаж — Smart Facade",
-        "description": "",
-        "keywords": ""
+        "title": "Фасадные материалы в Ташкенте — Smart Facade",
+        "description": "Навесные фасадные системы «Альт-Фасад», АКП, керамогранит, HPL и клинкер в Ташкенте. Расчёт по чертежам, комплектация и техническое сопровождение монтажа.",
+        "keywords": "фасадные материалы Ташкент, навесные фасадные системы, Альт-Фасад, алюминиевые композитные панели, керамогранит для фасада, HPL панели, клинкерная плитка, фасадный крепёж"
       },
       "uz": {
-        "title": "Fasad materiallari va montaj — Smart Facade",
-        "description": "",
-        "keywords": ""
+        "title": "Fasad materiallari Toshkentda — Smart Facade",
+        "description": "«Alt-Fasad» osma fasad tizimlari, AKP, keramogranit, HPL va klinker Toshkentda. Chizmalar bo‘yicha hisob, komplektlash va montajni texnik kuzatish.",
+        "keywords": "fasad materiallari Toshkent, osma fasad tizimlari, Alt-Fasad, alyuminiy kompozit panellar, fasad uchun keramogranit, HPL panellar, klinker plitka, fasad mahkamlagichlari"
       },
       "en": {
-        "title": "Facade materials and installation — Smart Facade",
-        "description": "",
-        "keywords": ""
+        "title": "Facade materials in Tashkent — Smart Facade",
+        "description": "Alt-Fasad curtain-wall systems, ACP, porcelain stoneware, HPL and clinker in Tashkent. Calculation from drawings, supply and technical support during installation.",
+        "keywords": "facade materials Tashkent, curtain wall systems, Alt-Fasad, aluminium composite panels, porcelain stoneware facade, HPL panels, clinker tiles, facade fasteners"
       }
     },
     "about": {
       "ru": {
         "title": "О компании — Smart Facade",
-        "description": "",
-        "keywords": ""
+        "description": "Smart Facade — поставщик фасадных материалов в Ташкенте: официальные дилерские соглашения с заводами России, Германии, Испании и Китая.",
+        "keywords": "Smart Facade, поставщик фасадных материалов, официальный дилер, фасады Узбекистан, Ташкент"
       },
       "uz": {
         "title": "Kompaniya haqida — Smart Facade",
-        "description": "",
-        "keywords": ""
+        "description": "Smart Facade — Toshkentdagi fasad materiallari yetkazib beruvchisi: Rossiya, Germaniya, Ispaniya va Xitoy zavodlari bilan rasmiy diler shartnomalari.",
+        "keywords": "Smart Facade, fasad materiallari yetkazib beruvchi, rasmiy diler, fasadlar O‘zbekiston, Toshkent"
       },
       "en": {
         "title": "About the company — Smart Facade",
-        "description": "",
-        "keywords": ""
+        "description": "Smart Facade supplies facade materials in Tashkent under official dealer agreements with manufacturing plants in Russia, Germany, Spain and China.",
+        "keywords": "Smart Facade, facade materials supplier, official dealer, facades Uzbekistan, Tashkent"
       }
     },
     "services": {
       "ru": {
         "title": "Услуги — Smart Facade",
-        "description": "",
-        "keywords": ""
+        "description": "Подбор фасадных материалов, расчёт спецификации по чертежам, комплектация узла и техническое сопровождение монтажа на объектах в Ташкенте и регионах.",
+        "keywords": "подбор фасадных материалов, расчёт спецификации, комплектация фасада, техническое сопровождение монтажа, фасадные подсистемы"
       },
       "uz": {
         "title": "Xizmatlar — Smart Facade",
-        "description": "",
-        "keywords": ""
+        "description": "Fasad materiallarini tanlash, chizmalar bo‘yicha spetsifikatsiya hisobi, tugunni komplektlash va Toshkent hamda viloyatlarda montajni texnik kuzatish.",
+        "keywords": "fasad materiallarini tanlash, spetsifikatsiya hisobi, fasadni komplektlash, montajni texnik kuzatish, fasad quyi tizimlari"
       },
       "en": {
         "title": "Services — Smart Facade",
-        "description": "",
-        "keywords": ""
+        "description": "Material selection, specification from drawings, supply of the complete assembly and technical support during installation in Tashkent and the regions.",
+        "keywords": "facade material selection, specification calculation, facade supply, technical support installation, facade subframes"
       }
     },
     "projects": {
       "ru": {
         "title": "Наши проекты — Smart Facade",
-        "description": "",
-        "keywords": ""
+        "description": "Объекты, где применялись фасадные материалы Smart Facade: бизнес-центры, отели, жилые комплексы и рестораны.",
+        "keywords": "проекты фасадов, вентилируемые фасады объекты, фасадные работы Ташкент, портфолио Smart Facade"
       },
       "uz": {
         "title": "Loyihalarimiz — Smart Facade",
-        "description": "",
-        "keywords": ""
+        "description": "Smart Facade fasad materiallari qo‘llangan obyektlar: biznes markazlar, mehmonxonalar, turar-joy majmualari va restoranlar.",
+        "keywords": "fasad loyihalari, ventilyatsiyalanadigan fasad obyektlari, fasad ishlari Toshkent, Smart Facade portfolio"
       },
       "en": {
         "title": "Our projects — Smart Facade",
-        "description": "",
-        "keywords": ""
+        "description": "Buildings finished with facade materials supplied by Smart Facade: business centres, hotels, residential complexes and restaurants.",
+        "keywords": "facade projects, ventilated facade buildings, facade works Tashkent, Smart Facade portfolio"
       }
     },
     "partners": {
       "ru": {
         "title": "Партнёры — Smart Facade",
-        "description": "",
-        "keywords": ""
+        "description": "Заводы-производители и партнёры Smart Facade: навесные фасадные системы, композитные панели, керамогранит, HPL и клинкер.",
+        "keywords": "партнёры Smart Facade, заводы фасадных материалов, официальные представители, дилеры фасадных систем"
       },
       "uz": {
         "title": "Hamkorlar — Smart Facade",
-        "description": "",
-        "keywords": ""
+        "description": "Smart Facade ishlab chiqaruvchi zavodlari va hamkorlari: osma fasad tizimlari, kompozit panellar, keramogranit, HPL va klinker.",
+        "keywords": "Smart Facade hamkorlari, fasad materiallari zavodlari, rasmiy vakillar, fasad tizimlari dilerlari"
       },
       "en": {
         "title": "Partners — Smart Facade",
-        "description": "",
-        "keywords": ""
+        "description": "Smart Facade manufacturing plants and partners: curtain-wall systems, composite panels, porcelain stoneware, HPL and clinker.",
+        "keywords": "Smart Facade partners, facade material plants, official representatives, facade system dealers"
       }
     },
     "contacts": {
       "ru": {
         "title": "Контакты — Smart Facade",
-        "description": "",
-        "keywords": ""
+        "description": "Офис Smart Facade в Ташкенте: БЦ «IDEAL», ул. Нукусская, 46. Телефон +998 70 489-70-70, почта info@smartfacade.uz.",
+        "keywords": "Smart Facade контакты, фасадные материалы Ташкент телефон, офис Нукусская 46, заявка на расчёт фасада"
       },
       "uz": {
         "title": "Kontaktlar — Smart Facade",
-        "description": "",
-        "keywords": ""
+        "description": "Smart Facade ofisi Toshkentda: «IDEAL» biznes markazi, Nukus ko‘chasi, 46. Telefon +998 70 489-70-70, pochta info@smartfacade.uz.",
+        "keywords": "Smart Facade kontaktlar, fasad materiallari Toshkent telefon, Nukus ko‘chasi 46 ofis, fasad hisobi uchun ariza"
       },
       "en": {
         "title": "Contacts — Smart Facade",
-        "description": "",
-        "keywords": ""
+        "description": "Smart Facade office in Tashkent: IDEAL Business Centre, 46 Nukusskaya St. Phone +998 70 489-70-70, email info@smartfacade.uz.",
+        "keywords": "Smart Facade contacts, facade materials Tashkent phone, Nukusskaya 46 office, facade estimate request"
       }
     }
   },

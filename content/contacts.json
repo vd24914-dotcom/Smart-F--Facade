@@ -9,13 +9,16 @@
       },
       "items": {
         "ru": [
-          "Малдыбаева 54а, Исакеева 1/1, Бишкек, Кыргызстан"
+          "БЦ «IDEAL», ул. Нукусская, 46, блок Б, 3-й этаж, каб. 301",
+          "Ташкент, Узбекистан"
         ],
         "uz": [
-          "Maldibayev 54a, Isakeev 1/1, Bishkek, Qirg‘iziston"
+          "«IDEAL» biznes markazi, Nukus ko‘chasi, 46, B blok, 3-qavat, 301-xona",
+          "Toshkent, O‘zbekiston"
         ],
         "en": [
-          "54a Maldybaev St., 1/1 Isakeev St., Bishkek, Kyrgyzstan"
+          "IDEAL Business Centre, 46 Nukusskaya St., block B, 3rd floor, office 301",
+          "Tashkent, Uzbekistan"
         ]
       },
       "link": "none"
@@ -23,25 +26,19 @@
     {
       "id": "phones",
       "title": {
-        "ru": "Телефоны",
-        "uz": "Telefonlar",
-        "en": "Phones"
+        "ru": "Телефон",
+        "uz": "Telefon",
+        "en": "Phone"
       },
       "items": {
         "ru": [
-          "+996 (777) 997-200",
-          "+996 (773) 999-777",
-          "+996 (772) 163-376"
+          "+998 70 489-70-70"
         ],
         "uz": [
-          "+996 (777) 997-200",
-          "+996 (773) 999-777",
-          "+996 (772) 163-376"
+          "+998 70 489-70-70"
         ],
         "en": [
-          "+996 (777) 997-200",
-          "+996 (773) 999-777",
-          "+996 (772) 163-376"
+          "+998 70 489-70-70"
         ]
       },
       "link": "tel"
@@ -55,13 +52,13 @@
       },
       "items": {
         "ru": [
-          "smartfacadekg@gmail.com"
+          "info@smartfacade.uz"
         ],
         "uz": [
-          "smartfacadekg@gmail.com"
+          "info@smartfacade.uz"
         ],
         "en": [
-          "smartfacadekg@gmail.com"
+          "info@smartfacade.uz"
         ]
       },
       "link": "mail"

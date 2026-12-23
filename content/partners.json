@@ -1,10 +1,5 @@
 {
-  "representatives": [
-    "/brands/rep-01.png",
-    "/brands/rep-02.png"
-  ],
-  "partners": [
-    "/partners/partner-01.png",
-    "/partners/partner-02.png"
-  ]
+  "representatives": [],
+  "partners": [],
+  "showOnHome": false
 }

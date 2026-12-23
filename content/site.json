@@ -1,57 +1,106 @@
 {
- "name": "Smart Facade",
- "email": "info@smartfacade.uz",
- "phones": [
-  "+998 70 489-70-70"
- ],
- "social": {
-  "facebook": "#",
-  "whatsapp": "https://wa.me/996773999777",
-  "instagram": "#"
- },
- "images": {
-  "logoHeader": "/uploads/1789025166214-121212.svg",
-  "logoFooter": "",
-  "hero": "/img/page-hero.jpg",
-  "pageHero": "/img/page-hero.jpg",
-  "aboutPhoto": "/img/about-photo.png",
-  "aboutCompany": "/img/about-company.jpg",
-  "cta": "",
-  "footer": ""
- },
- "icons": {
-  "specs": [
-   "/icons/spec-facades.svg",
-   "/icons/spec-interiors.svg"
+  "name": "Smart Facade",
+  "email": "info@smartfacade.uz",
+  "phones": [
+    "+998 70 489-70-70"
   ],
-  "services": [
-   "/icons/service-materials.svg",
-   "/icons/service-subsystems.svg",
-   "/icons/service-installation.svg",
-   "/icons/service-solutions.svg"
-  ],
-  "advantages": [
-   "/icons/adv-dealers.png",
-   "/icons/adv-experience.png",
-   "/icons/adv-standards.png",
-   "/icons/adv-ontime.png"
-  ]
- },
- "socials": [
-  {
-   "id": "telegram",
-   "label": "Telegram",
-   "url": "",
-   "icon": ""
+  "social": {
+    "facebook": "#",
+    "whatsapp": "https://wa.me/996773999777",
+    "instagram": "#"
   },
-  {
-   "id": "instagram",
-   "label": "Instagram",
-   "url": "",
-   "icon": ""
-  }
- ],
- "files": {
-  "docs": []
- }
+  "images": {
+    "logoHeader": "/uploads/1789025166214-121212.svg",
+    "logoFooter": "",
+    "hero": "/uploads/1789656706724-283e4f5ee256d53411f40373e29af196.webp",
+    "pageHero": "/img/page-hero.jpg",
+    "aboutPhoto": "/img/about-photo.png",
+    "aboutCompany": "/img/about-company.jpg",
+    "cta": "",
+    "footer": ""
+  },
+  "icons": {
+    "specs": [
+      "/icons/spec-facades.svg",
+      "/icons/spec-interiors.svg"
+    ],
+    "services": [
+      "/icons/service-materials.svg",
+      "/icons/service-subsystems.svg",
+      "/icons/service-installation.svg",
+      "/icons/service-solutions.svg"
+    ],
+    "advantages": [
+      "/icons/adv-dealers.png",
+      "/icons/adv-ontime.png"
+    ],
+    "materials": [],
+    "process": [],
+    "docs": [
+      "",
+      "",
+      "",
+      ""
+    ],
+    "groupPhotos": [],
+    "docsScan1": [],
+    "docsScan2": [],
+    "certificates": [],
+    "certificates2": [],
+    "advantageScan": [
+      "/uploads/1790074598653-smart-facade_pages-to-jpg-0002.webp",
+      ""
+    ]
+  },
+  "socials": [
+    {
+      "id": "telegram",
+      "label": "Telegram",
+      "url": "https://t.me/smartfacadeuz",
+      "icon": "/uploads/1789791866758-12412-12.svg"
+    },
+    {
+      "id": "instagram",
+      "label": "Instagram",
+      "url": "https://www.instagram.com/smartfacade.uz?stkn=bmRvaThzZjh4YzZy&utm_source=qr",
+      "icon": "/uploads/1789791961325-1241241f.webp"
+    },
+    {
+      "id": "social-1789659315338-2",
+      "label": "WhatsApp",
+      "url": "https://wa.me/998704897070",
+      "icon": "/uploads/1789791665936-11e.svg"
+    }
+  ],
+  "hero": {
+    "slides": [
+      "/uploads/1789656706724-283e4f5ee256d53411f40373e29af196.webp",
+      "/uploads/1789713396289-283e4f5ee256d53411f40373e29af196.webp"
+    ],
+    "seconds": 3
+  },
+  "files": {
+    "docs": [
+      "",
+      "",
+      "",
+      ""
+    ],
+    "library": [],
+    "advantages": [
+      "",
+      ""
+    ]
+  },
+  "group": {
+    "photos": [],
+    "showPhotos": false
+  },
+  "advantageScans": [
+    [
+      "/uploads/1790074598653-smart-facade_pages-to-jpg-0002.webp",
+      "/uploads/1790075535410-smart-facade_pages-to-jpg-0001.webp"
+    ],
+    []
+  ]
 }
