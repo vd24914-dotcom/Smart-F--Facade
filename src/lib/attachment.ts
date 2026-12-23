@@ -1,6 +1,15 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { cloudEnabled, BLOB_ACCESS } from "@/content/storage";
+import { cloudEnabled } from "@/content/storage";
+
+/** Ссылка уходит в телеграм, поэтому нужен полный адрес сайта. */
+function siteBase() {
+  const host =
+    process.env.VERCEL_ENV === "production"
+      ? process.env.VERCEL_PROJECT_PRODUCTION_URL
+      : process.env.VERCEL_URL;
+  return host ? `https://${host}` : "";
+}
 
 /** 15 МБ — столько же принимает форма на сайте. */
 export const MAX_LEAD_FILE = 15 * 1024 * 1024;
@@ -42,11 +51,12 @@ export async function storeLeadFile(
     try {
       const { put } = await import("@vercel/blob");
       const blob = await put(`leads/${name}`, Buffer.from(data), {
-        access: BLOB_ACCESS,
+        access: "private",
         contentType,
-        addRandomSuffix: false,
+        // длинный случайный хвост: ссылку на чертёж клиента нельзя подобрать
+        addRandomSuffix: true,
       });
-      return { url: blob.url, name: originalName };
+      return { url: `${siteBase()}/files/${blob.pathname}`, name: originalName };
     } catch (error) {
       console.error("Чертёж не удалось загрузить в хранилище:", error);
       return null;

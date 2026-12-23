@@ -8,6 +8,8 @@
  * скриптов, остаётся прежний путь через /api/admin/upload.
  */
 
+import { publicFileUrl } from "@/lib/file-url";
+
 export type UploadKind = "image" | "doc";
 
 type UploadConfig = { cloud: boolean; access: "public" | "private" };
@@ -122,7 +124,7 @@ export async function uploadFile(file: File, kind: UploadKind = "image"): Promis
       clientPayload: kind,
       contentType: file.type || undefined,
     });
-    return blob.url;
+    return publicFileUrl(blob, config.access);
   } catch {
     // разрешение не выписалось (нет ключа, сеть) — идём прежним путём через сервер
     return viaServer(file, kind);

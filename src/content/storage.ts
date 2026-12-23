@@ -23,19 +23,18 @@ const dir = path.join(process.cwd(), "content");
 /** Папка внутри хранилища — чтобы не путать с загруженными картинками. */
 const PREFIX = "content";
 
-/** Хранилище открытое (картинки видны по прямой ссылке) — иначе их не показать на сайте. */
-export const BLOB_ACCESS = (process.env.BLOB_ACCESS?.trim() === "private" ? "private" : "public") as
+/** Хранилище закрытое: картинки и документы сайт отдаёт сам через /files. */
+export const BLOB_ACCESS = (process.env.BLOB_ACCESS?.trim() === "public" ? "public" : "private") as
   | "public"
   | "private";
 
 /**
  * Содержимое сайта (заявки с телефонами, токен бота, настройки) хранится
  * закрыто: у открытого хранилища адрес файла можно угадать, и тогда
- * `content/leads.json` читает кто угодно. Картинки остаются открытыми —
- * их нужно показывать на сайте.
+ * `content/leads.json` читает кто угодно.
  *
- * Если закрытый режим по какой-то причине недоступен, запись и чтение
- * возвращаются к прежнему открытому — сайт не ломается.
+ * Если закрытый режим недоступен (подключили открытое хранилище), запись
+ * завершится ошибкой: телефоны клиентов не должны молча стать публичными.
  */
 const CONTENT_ACCESS = (process.env.BLOB_CONTENT_ACCESS?.trim() === "public" ? "public" : "private") as
   | "public"
@@ -159,13 +158,7 @@ async function writeCloud(file: string, data: unknown) {
     cacheControlMaxAge: 0,
   } as const;
 
-  try {
-    await put(`${PREFIX}/${file}`, body, { ...options, access: CONTENT_ACCESS });
-  } catch (error) {
-    if (CONTENT_ACCESS === "public") throw error;
-    // закрытый режим недоступен — не теряем правку, пишем как раньше
-    await put(`${PREFIX}/${file}`, body, { ...options, access: "public" });
-  }
+  await put(`${PREFIX}/${file}`, body, { ...options, access: CONTENT_ACCESS });
 }
 
 export async function writeStored(file: string, data: unknown) {

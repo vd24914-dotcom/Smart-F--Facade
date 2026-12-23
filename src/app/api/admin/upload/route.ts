@@ -4,6 +4,7 @@ import path from "node:path";
 import type { HandleUploadBody } from "@vercel/blob/client";
 import { isAuthenticated } from "@/lib/auth";
 import { cloudEnabled, BLOB_ACCESS } from "@/content/storage";
+import { publicFileUrl } from "@/lib/file-url";
 
 const allowed = ["image/png", "image/jpeg", "image/webp", "image/svg+xml", "image/gif"];
 const maxBytes = 12 * 1024 * 1024;
@@ -167,7 +168,7 @@ export async function POST(request: Request) {
         contentType: file.type || "application/octet-stream",
         addRandomSuffix: false,
       });
-      return NextResponse.json({ url: blob.url });
+      return NextResponse.json({ url: publicFileUrl(blob, BLOB_ACCESS) });
     } catch (error) {
       const message = error instanceof Error ? error.message : "Не удалось загрузить файл";
       return NextResponse.json({ error: message }, { status: 500 });
