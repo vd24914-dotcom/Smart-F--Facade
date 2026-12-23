@@ -39,6 +39,15 @@ async function origin() {
   return host ? `https://${host}` : "";
 }
 
+/**
+ * Куда телеграм шлёт сообщения боту. Берём адрес самого проекта на Vercel, а не
+ * «Адрес сайта» из SEO: домен может ещё вести на другой сервер.
+ */
+async function webhookOrigin() {
+  const host = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
+  return host ? `https://${host}` : origin();
+}
+
 export async function POST(request: Request) {
   if (!(await isAuthenticated())) {
     return NextResponse.json({ error: "Нужен вход" }, { status: 401 });
@@ -138,13 +147,13 @@ export async function POST(request: Request) {
     return NextResponse.json({
       ok: true,
       webhook: info,
-      expected: `${await origin()}/api/telegram/webhook`,
+      expected: `${await webhookOrigin()}/api/telegram/webhook`,
       link: bot.ok && bot.username ? `https://t.me/${bot.username}` : "",
     });
   }
 
   if (body.action === "connect") {
-    const site = await origin();
+    const site = await webhookOrigin();
     if (!site) {
       return NextResponse.json(
         { error: "Сначала заполните «Адрес сайта» в разделе SEO" },

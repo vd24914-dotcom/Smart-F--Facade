@@ -226,6 +226,14 @@ async function handle(update: Update, telegram: Telegram) {
    */
   const runAction = async (chatId: string, locale: Locale, button: Button) => {
     const t = botTexts[locale];
+
+    // без выбранного языка дальше не пускаем — ни в меню, ни в заявку
+    const chosen = await getBotLocale(chatId);
+    if (!chosen || !isLocale(chosen)) {
+      await sendTelegram(token, chatId, chooseLanguageText, { reply_markup: keyboard(languageMenu()) });
+      return;
+    }
+
     const backToMenu = () =>
       sendTelegram(token, chatId, t.ask, { reply_markup: keyboard(menu(chatId, locale)) });
 
@@ -409,6 +417,12 @@ async function handle(update: Update, telegram: Telegram) {
     await sendTelegram(token, chatId, saved ? t.thanks : t.tooMany, {
       reply_markup: keyboard(menu(chatId, locale)),
     });
+    return;
+  }
+
+  // язык ещё не выбран — сначала он, потом всё остальное
+  if (!saved || !isLocale(saved)) {
+    await sendTelegram(token, chatId, chooseLanguageText, { reply_markup: keyboard(languageMenu()) });
     return;
   }
 
